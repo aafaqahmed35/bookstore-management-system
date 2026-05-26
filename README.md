@@ -1,143 +1,171 @@
-# <a href="https://youtu.be/mLFPodZO8Iw" target="_blank"> OnlineBookStore </a> 
-- A Java Web Developement Project
-- **Youtube VIDEO** for step by step Local Setup Guide : https://youtu.be/mLFPodZO8Iw
-- **Youtube VIDEO** for local setup of tender management project: https://www.youtube.com/watch?v=7CE3aY4e644
-<!--Check out the Live website demo: [https://theonlinebookstore.herokuapp.com](https://theonlinebookstore.herokuapp.com)-->
-- User Login Credentials: (shashi/shashi)
-- Admin Login Credentials: (Admin/Admin)
-<hr>
-
-### About
-
-A user-friendly Online Bookstore project in which users can log in or register, view the available books, select books along with their quantity, and buy them. Users can also get payment receipts after successful payment. The project can also be used by the administrator, who can add new books, remove books, increase and decrease the quantity of books, change the price of the books as well as maintain the selling history of books.
-
-![onlinebookstore](https://user-images.githubusercontent.com/34605595/137615096-8447d32d-bddc-4f13-a8ed-3c0f4dd5e04e.png)
-
-<span style="color:blue">**This Website is built for following purpose:-**</span>
-- For Selling books online.
-- Maintaining books selling history.
-- Adding and managing books.
-- User Friendly.
-- For Implementation of Http Servlets in Java.
-- This is a Mini-project developed using Java, Jdbc, And Servlets.
-
-<span style="color:blue">**Admin Have Following Access for this online store site:-**</span>
-- Add New Books.
-- View Books Available.
-- Remove Books.
-- Increase Books Amount.
-
-<span style="color:blue">**Users Have Following Access for this online store site:-**</span>
-- Create New Account or Register.
-- Login.
-- View Available Books.
-- Select Books to Buy.
-- Select Books Quantity.
-- Buy Books.
-- Get Payment Receipt.
-
-### Technologies used:-
-1. Front-End Development:
-- HTML
-- CSS
-- Javascript
-- BootStrap
-
-2. Back-End Development:
-- Java [JDK 8+]
+# Online Book Store
+A Java web application for online book purchasing and inventory management built using Java Servlets, JDBC, MySQL, and Maven.
+---
+## Features
+### User Features
+- User registration and login
+- Browse available books
+- Search books dynamically
+- Add books to cart
+- Buy books with quantity selection
+- Generate payment receipt
+- Logout functionality
+### Admin Features
+- Admin authentication
+- Add new books
+- Remove books
+- Update book inventory
+- Manage book pricing
+- View available stock
+---
+## Tech Stack
+### Frontend
+- HTML5
+- CSS3
+- Bootstrap 4
+- JavaScript
+### Backend
+- Java 21
+- Java Servlets
 - JDBC
-- Servlet
+- Maven
+### Database
+- MySQL
+---
+## Improvements Added
+- Migrated project to Java 21
+- Improved UI and navigation
+- Added dynamic search functionality
+- Added backend-powered dynamic search using Servlets and JDBC
+- Removed unnecessary pages
+- Updated Maven configuration
+- Modernized project setup
+---
+## Project Structure
+```text
+src/main/java
+│
+├── servlets
+├── com.bittercode.model
+├── com.bittercode.service
+├── com.bittercode.util
+└── com.bittercode.constant
+WebContent
+│
+├── index.html
+├── styles.css
+├── favicons
+└── WEB-INF
 
-3. Database:
-- MySql
+⸻
 
-### ================ Software And Tools Required ================
-- : Git [https://www.youtube.com/watch?v=gv7VPQ4LZ7g]
-- : Java JDK 8+ [https://www.youtube.com/watch?v=O9PWH9SeTTE]
-- : Eclipse EE (Enterprise Edition) [https://www.youtube.com/watch?v=8aDsEV7txXE]
-- : Apache Maven [https://www.youtube.com/watch?v=jd2zx3dLjuw]
-- : Tomcat v8.0+ [https://youtu.be/mLFPodZO8Iw?t=903]
-- : MySQL Server [https://www.youtube.com/watch?v=Ydh5jYA6Frs]
-- : MySQL Workbench (optional) [https://www.youtube.com/watch?v=t79oCeTXHwg]
+Local Setup
 
-### ================= Dummy Database Initialization =================
+1. Clone Repository
 
-STEP 1: Open MySQL Command Prompt or MySQL Workbench
+git clone https://github.com/aafaqahmed35/bookstore-management-system.git
+cd bookstore-management-system
 
-STEP 2: Login to the administrator user as : ```mysql -u <username> -p``` (Enter Password if asked)
+⸻
 
-STEP 3: Copy paste the following MySql Commands-
-```MySQL
-create database if not exists onlinebookstore;
+2. Configure Database
 
-use onlinebookstore;
+Create MySQL database:
 
-create table if not exists books(barcode varchar(100) primary key, name varchar(100), author varchar(100), price int, quantity int);
+CREATE DATABASE onlinebookstore;
 
-create table if not exists users(username varchar(100) primary key,password varchar(100), firstname varchar(100),
-    lastname varchar(100),address text, phone varchar(100),mailid varchar(100),usertype int);
+⸻
 
-insert into books values('9780134190563','The Go Programming Language','Alan A. A. Donovan and Brian W. Kernighan',400,8);
-insert into books values('9780133053036','C++ Primer','Stanley Lippman and Josée Lajoie and Barbara Moo',976,13);
-insert into books values('9781718500457','The Rust Programming Language','Steve Klabnik and Carol Nichols',560,12);
-insert into books values('9781491910740','Head First Java','Kathy Sierra and Bert Bates and Trisha Gee',754,23);
-insert into books values('9781492056300','Fluent Python','Luciano Ramalho',1014,5);
-insert into books values('9781720043997','The Road to Learn React','Robin Wieruch',239,18);
-insert into books values('9780132350884','Clean Code: A Handbook of Agile Software Craftsmanship','Robert C Martin',288,3);
-insert into books values('9780132181273','Domain-Driven Design','Eric Evans',560,28);
-insert into books values('9781951204006','A Programmers Guide to Computer Science','William Springer',188,4);
-insert into books values('9780316204552','The Soul of a New Machine','Tracy Kidder',293,30);
-insert into books values('9780132778046','Effective Java','Joshua Bloch',368,21);
-insert into books values('9781484255995','Practical Rust Projects','Shing Lyu',257,15);
-insert into users values('demo','demo','Demo','User','Demo Home','42502216225','demo@gmail.com',2);
-insert into users values('Admin','Admin','Mr.','Admin','Haldia WB','9584552224521','admin@gmail.com',1);
-insert into users values('shashi','shashi','Shashi','Raj','Bihar','1236547089','shashi@gmail.com',2);
+3. Initialize Tables
 
-commit;
+Run the SQL commands inside:
 
-```
+Dummy_Database.md
 
-### ========== Importing and Running The Project Through Eclipse EE ==========
+⸻
 
-Step 0: Open Eclipse Enterprise Edition. [Install, if not already installed.]
+4. Configure Database Credentials
 
-Step 1: Click On File > Import > Git > Projects From Git > Clone Uri > Paste The Repository Url as: ```https://github.com/shashirajraja/onlinebookstore.git```> Select master Branch > Next > Next > Finish.
+Update:
 
-Step 2. a: Go inside ```src/main/resources > application.properties``` and update the value of database details as per your usage, like db.driver, db.host, db.username and db.password according to your installed mysql/postgresql admin user credentials.
+src/main/resources/application.properties
 
-Step 2.b: Right Click on Project > Run as > Maven Build > In the goals field enter "clean install" > apply > run
+Example:
 
-Step 2.c: Right Click On Project > Build Path > Configure Build Path > Libraries > Remove and Update Any Libraries if Red Mark Exists > Finish.
+db.url=jdbc:mysql://localhost:3306/onlinebookstore
+db.username=root
+db.password=YOUR_PASSWORD
 
-Step 3: [Only If Tomcat Server is not configured in Eclipse] : Right Click On Project > Run As > Run On Server > Select Tomcat V8.0 > (Select Tomcat V8.0 Installation Location If Asked) Next > Add onlinebookstore > Finish.
+⸻
 
-Step 4: In The Server Tab > Double Click On Tomcat Server > Ports > Change The Port Number For Http/1.1 To 8083 > Close And Save.
+5. Build Project
 
-Step 5: Right Click On Project > Run As > Run On Server > Select Tomcat v8.0 > Next > Add All> Done.
+mvn clean package
 
-Step 6: Check Running The Site At  <a href="http://localhost:8083/onlinebookstore/">http://localhost:8083/onlinebookstore/</a>
+⸻
 
-Step 7: Default Username And Password For Admin Is "Admin" And "Admin"
+6. Run Application
 
-Step 8: The default Username And Password For User Is "shashi" And "shashi"
+java -jar target/dependency/webapp-runner.jar target/*.war
 
-## FAQ
-**Question:1** Unable to Connect to Database?
+⸻
 
-**Answer:** Please check you have installed the mysql correctly and have updated the correct db details in application.properties file. Also you can try doing maven clean install and force update the project and restart.
-<hr>
+7. Open In Browser
 
-Note:- Considering this as a Sample Project, we have not much considered of web security.
-#### Some Screenshots for the project:
-<img width="941" alt="image" src="https://user-images.githubusercontent.com/34605595/224769637-37c34d4b-26e7-4d49-b990-4c09b260ec31.png">
-<img width="954" alt="image" src="https://user-images.githubusercontent.com/34605595/224769990-f440f74d-41b2-4629-ba1c-a87267f225d9.png">
-<img width="930" alt="image" src="https://user-images.githubusercontent.com/34605595/224770145-5902054f-5943-44ac-b02f-92097c8a6972.png">
-<img width="934" alt="image" src="https://user-images.githubusercontent.com/34605595/224770257-e18a3810-0457-4b78-bf46-cf82746708ee.png">
-<img width="946" alt="image" src="https://user-images.githubusercontent.com/34605595/224770392-5a5478d2-98cc-44ee-8689-132b6b16af80.png">
+http://localhost:8080
 
+⸻
 
-#### "Suggestions and project improvement ideas are welcomed!"
+Default Credentials
 
-<bold>Thanks a lot,</bold><br/>
+Admin
+
+Username: Admin
+Password: Admin
+
+User
+
+Username: demo
+Password: demo
+
+⸻
+
+Search Feature
+
+Users can search books dynamically using the integrated search functionality added to the navigation bar.
+
+Example searches:
+
+* Java
+* Rust
+* Python
+* Clean Code
+
+⸻
+
+Screenshots
+
+Add screenshots here later for:
+
+* Home page
+* Search results
+* Cart page
+* Admin dashboard
+
+⸻
+
+Disclaimer
+
+This project is intended for learning and portfolio purposes.
+
+⸻
+
+Author
+
+Aafaq Ahmed
+
+GitHub:
+
+https://github.com/aafaqahmed35
                                                                                                         Project Leader<br/>
                                                                                                          <b>Shashi Raj</b>
